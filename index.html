@@ -399,15 +399,15 @@ body[data-mode=night] #rest .rtemp,body[data-mode=night] #rest .rdate{opacity:.8
 .fb{position:absolute;left:0;top:0;white-space:nowrap;font-size:clamp(20px,2.6vw,34px);font-weight:700;padding:10px 22px;border-radius:999px;color:#fff;background:linear-gradient(135deg,rgba(244,63,94,.55),rgba(167,139,250,.55));border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);will-change:transform}
 .fb small{font-size:.65em;opacity:.85;font-weight:600}
 .rbday{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:90vw}.rbday span{font-size:clamp(24px,2.8vw,36px);font-weight:600;padding:11px 25px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}.rparty span{color:#fff;opacity:.8;font-weight:600}
-/* Raud, lun skrift på kvileskjermen – berre i nattmodus */
-body[data-mode=night] #rest{--rr:#ff5b45;--rr2:#d9442f;--rr3:#a83426}
-body[data-mode=night] #rest .rclock{color:var(--rr);text-shadow:0 0 40px rgba(255,70,40,.25),0 10px 60px rgba(0,0,0,.4)}
-body[data-mode=night] #rest .rclock small{color:var(--rr2)}
-body[data-mode=night] #rest .rdate,body[data-mode=night] #rest .rtemp small,body[data-mode=night] #rest .rmusic .a{color:var(--rr3)}
-body[data-mode=night] #rest .rtemp,body[data-mode=night] #rest .rtemp .big,body[data-mode=night] #rest .rtemp .med,body[data-mode=night] #rest .rmusic .t{color:var(--rr2)}
-body[data-mode=night] #rest .rparty,body[data-mode=night] #rest .rparty span{color:var(--rr)}
-body[data-mode=night] #rest .rbday span{color:var(--rr);background:rgba(255,70,40,.08);border-color:rgba(255,70,40,.28)}
-body[data-mode=night] #rest .rmusic{background:rgba(255,70,40,.06);border-color:rgba(255,70,40,.18)}
+/* Raud, lun skrift på kvileskjermen – når kvileskjermen står på «Mørk» */
+body[data-rest=dark] #rest{--rr:#ff5b45;--rr2:#d9442f;--rr3:#a83426}
+body[data-rest=dark] #rest .rclock{color:var(--rr);text-shadow:0 0 40px rgba(255,70,40,.25),0 10px 60px rgba(0,0,0,.4)}
+body[data-rest=dark] #rest .rclock small{color:var(--rr2)}
+body[data-rest=dark] #rest .rdate,body[data-rest=dark] #rest .rtemp small,body[data-rest=dark] #rest .rmusic .a{color:var(--rr3)}
+body[data-rest=dark] #rest .rtemp,body[data-rest=dark] #rest .rtemp .big,body[data-rest=dark] #rest .rtemp .med,body[data-rest=dark] #rest .rmusic .t{color:var(--rr2)}
+body[data-rest=dark] #rest .rparty,body[data-rest=dark] #rest .rparty span{color:var(--rr)}
+body[data-rest=dark] #rest .rbday span{color:var(--rr);background:rgba(255,70,40,.08);border-color:rgba(255,70,40,.28)}
+body[data-rest=dark] #rest .rmusic{background:rgba(255,70,40,.06);border-color:rgba(255,70,40,.18)}
 .mnext{white-space:nowrap;opacity:.9;margin-left:2px}
 .clockcard .sun{flex-direction:column;align-items:flex-start;gap:2px!important}
 .joke .jq{font-weight:600;-webkit-line-clamp:2!important;margin-top:2px}
@@ -422,6 +422,31 @@ body[data-mode=night] #rest .rmusic{background:rgba(255,70,40,.06);border-color:
 .shoplist .li input[type=checkbox]{width:17px;height:17px}
 .shoplist .li .del{width:26px;height:26px;font-size:12px}
 .shoplist .li.done .g{text-decoration:line-through;opacity:.5}
+.ragenda{margin-top:18px;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:min(520px,86vw);max-width:min(640px,90vw)}
+.ragenda:empty{display:none}
+.ra-h{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:600;text-align:center;margin-bottom:2px}
+.ra-it{display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:clamp(16px,1.7vw,21px)}
+.ra-it.now{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.ra-t{font-variant-numeric:tabular-nums;font-weight:700;min-width:7.2em;opacity:.9}
+.ra-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ra-d{display:flex;gap:4px}.ra-d i{width:10px;height:10px;border-radius:50%;display:block}
+.ra-more{text-align:center;opacity:.6;font-size:14px}
+body[data-rest=dark] #rest .ragenda{color:var(--rr2)}
+body[data-rest=dark] #rest .ra-it{background:rgba(255,70,40,.06);border-color:rgba(255,70,40,.16)}
+body[data-rest=dark] #rest .ra-it.now{border-color:rgba(255,90,60,.45)}
+body[data-rest=dark] #rest .ra-t{color:var(--rr)}
+body[data-rest=dark] #rest .ra-d i{filter:saturate(.4) brightness(.8)}
+/* Lys kvileskjerm */
+body[data-rest=light] #rest{background:rgba(244,240,232,.94);color:#1d1d22}
+body[data-rest=light] #rest .rclock{color:#1d1d22;text-shadow:none}
+body[data-rest=light] #rest .rclock small{color:#b5651d}
+body[data-rest=light] #rest .rdate,body[data-rest=light] #rest .rtemp small,body[data-rest=light] #rest .ra-h,body[data-rest=light] #rest .ra-more{color:#5b5b66;opacity:1}
+body[data-rest=light] #rest .rtemp,body[data-rest=light] #rest .rtemp .big,body[data-rest=light] #rest .rtemp .med{color:#1d1d22;opacity:1}
+body[data-rest=light] #rest .ra-it{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:#1d1d22}
+body[data-rest=light] #rest .ra-it.now{border-color:rgba(0,0,0,.35);background:rgba(0,0,0,.08)}
+body[data-rest=light] #rest .rbday span{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12);color:#1d1d22}
+body[data-rest=light] #rest .rparty{color:#b5651d;text-shadow:none}
+body[data-rest=light] #rest .rmusic{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:#1d1d22}
 </style>
 </head>
 <body data-theme="winter" data-mode="day">
@@ -477,7 +502,7 @@ body[data-mode=night] #rest .rmusic{background:rgba(255,70,40,.06);border-color:
 <div id="toast"></div>
 <section id="shopPage" aria-label="Handleliste"></section>
 <div id="rest" onclick="App.wake()" aria-label="Kvilemodus – trykk for å vekkje"><canvas id="restFx"></canvas><div class="inner" id="restInner"><div class="rparty" id="rparty"></div><div class="rbday" id="rbday"></div>
-  <div class="rclock" id="rclock"></div><div class="rdate" id="rdate"></div>
+  <div class="rclock" id="rclock"></div><div class="rdate" id="rdate"></div><div class="ragenda" id="ragenda"></div>
   <div class="rtemp" id="rtemp"></div><div class="rmusic" id="rmusic"></div></div></div>
 
 <script>
@@ -537,7 +562,7 @@ if(!S.settings.mig2){const B={Mamma:'1985-11-20',Pappa:'1982-07-17',Live:'2013-0
   if(S.settings.place==='Oslo'&&Math.abs(S.settings.lat-59.9139)<.001){Object.assign(S.settings,{place:'Kringla 21, Sogndal',lat:61.2297,lon:7.1005})}
   S.settings.places2=(S.settings.places2||[]).filter(p=>p.id!=='sogndal');S.settings.mig2=true}
 const persistL=()=>LS.set('fam_local',L);
-const UI_KEYS={style:'black',theme:'auto',weekend:false,anim:true};
+const UI_KEYS={style:'black',theme:'auto',weekend:false,anim:true,restStyle:'dark'};
 Object.keys(UI_KEYS).forEach(k=>{const local=L[k];delete L[k];Object.defineProperty(L,k,{enumerable:false,configurable:true,
   get(){const u=S.settings.ui||{};return k in u?u[k]:(local!==undefined?local:UI_KEYS[k])},
   set(v){S.settings.ui={...(S.settings.ui||{}),[k]:v}}})});
@@ -682,7 +707,7 @@ function isNight(now=new Date()){
   return a>b?(t>=a||t<b):(t>=a&&t<b);
 }
 let curTheme=null;
-function applyTheme(){
+function applyTheme(){document.body.dataset.rest=L.restStyle==='light'?'light':'dark';
   const now=new Date(),auto=themeFor(now);
   const th=L.theme&&L.theme!=='auto'&&THEMES[L.theme]?{key:L.theme,people:auto.people}:auto;
   curTheme=th;const T=THEMES[th.key],night=isNight(now);
@@ -1469,7 +1494,10 @@ function settingsView(){
      <label class="row" style="margin-top:14px;gap:10px"><input type="checkbox" ${L.weekend?'checked':''} onchange="App.setL('weekend',this.checked);renderAgenda()"> Vis laurdag og sundag i ukeoversikten</label>
      <label class="f" style="margin-top:18px">Kvilemodus (analog klokke og temperatur) etter</label>
      <div class="chips">${[[0,'Av'],[1,'1 min'],[3,'3 min'],[5,'5 min'],[10,'10 min'],[30,'30 min']].map(([v,n])=>`<button class="chip ${+L.restMin===v?'on':''}" onclick="App.setL('restMin',${v})">${n}</button>`).join('')}</div>
-     <p class="hint">Gjeld denne skjermen. Trykk kvar som helst for å vekkje den. Du kan òg starte kvilemodus med 🕰️-knappen øvst.</p>`;
+     <p class="hint">Gjeld denne skjermen. Trykk kvar som helst for å vekkje den. Du kan òg starte kvilemodus med 🕰️-knappen øvst.</p>
+     <label class="f" style="margin-top:18px">Utsjånad på kvileskjermen</label>
+     <div class="chips"><button class="chip ${L.restStyle!=='light'?'on':''}" onclick="App.setL('restStyle','dark')">🌙 Mørk – raud skrift</button><button class="chip ${L.restStyle==='light'?'on':''}" onclick="App.setL('restStyle','light')">☀️ Lys – lys bakgrunn</button></div>
+     <p class="hint">Gjeld alle skjermane. «Mørk» er roleg å ha på heile døgnet.</p>`;
   }else if(setTab==='sync'){
     body=`<div class="panel" style="margin-bottom:14px"><b>${Sync.gas()?'✅ Alle skjermar deler data via Google-skriptet':'⚠️ Ikkje kopla til Google-skriptet'}</b><p class="hint">Familiemedlemmar, saldo, kalender, handleliste og alle innstillingar (Netatmo, Spond, stader, utsjånad) er like på alle telefonar, nettbrett og PC-er som opnar skjermen. Spotify-innlogging blir gjort per eining.</p><button class="btn sm" style="margin-top:8px" onclick="App.syncNow()">Synk no</button></div>
      <p class="hint" style="margin-top:0">Alternativt (avansert): eigen Firebase-database. Utan deling blir lagra alt berre på denne skjermen. For at alle mobilane og kjøkkenskjermen skal se den same saldoen og kalenderen, koplar du til ein gratis database (Google Firebase). Gjer dette én gong per eining.</p>
@@ -1791,8 +1819,18 @@ function renderRest(){const d=new Date(),f=v=>(+v).toFixed(1).replace('.',',');l
   else if(WX.cur)t+=`<div><div class="big">${WX.cur.temp}°</div><small>Ute · Yr</small></div>`;
   if(NA.in&&NA.in.Temperature!=null)t+=`<div><div class="med">${f(NA.in.Temperature)}°</div><small>${esc(NA.in.name||'Inne')}</small></div>`;
   if(WX.cur)t+=`<div><div class="med">${sym(WX.cur.symbol)[0]}</div><small>${esc(sym(WX.cur.symbol)[1])}</small></div>`;
-  if(restOn)partyCheck();$('#rtemp').innerHTML=t;$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+  if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestAgenda(d);$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const dx=Math.round(Math.sin(d.getMinutes()/9)*14),dy=Math.round(Math.cos(d.getMinutes()/7)*12);$('#restInner').style.transform=`translate(${dx}px,${dy}px)`;}
+/* resten av dagen på kvileskjermen */
+function renderRestAgenda(d=new Date()){const el=$('#ragenda');if(!el)return;const now=hm(d);
+  const its=itemsForDay(d).filter(x=>x.kind!=='bday'&&(!x.time||(x.endTime||x.time)>=now));
+  const allday=its.filter(x=>!x.time),timed=its.filter(x=>x.time).sort((a,b)=>a.time.localeCompare(b.time));
+  const list=[...allday,...timed];if(!list.length){el.innerHTML='';return}
+  const max=5,show=list.slice(0,max);
+  el.innerHTML=`<div class="ra-h">Resten av dagen</div>`+show.map(x=>{const ms=(x.members||[]).map(id=>S.members[id]).filter(Boolean);
+    const going=x.time&&x.time<=now&&(x.endTime||'')>=now;
+    return `<div class="ra-it ${going?'now':''}"><span class="ra-t">${x.time?esc(x.time)+(x.endTime?'–'+esc(x.endTime):''):'Heile dagen'}</span><span class="ra-n">${x.emoji||''} ${esc(x.title)}</span>${ms.length?`<span class="ra-d">${ms.map(m=>`<i style="background:${esc(m.color)}"></i>`).join('')}</span>`:''}</div>`}).join('')
+    +(list.length>max?`<div class="ra-more">+ ${list.length-max} til</div>`:'')}
 function showRest(){if(restOn)return;restOn=true;closeAll();renderRest();renderRestClock();$('#rest').classList.add('on');partyCheck()}
 function hideRest(){restOn=false;$('#rest').classList.remove('on');lastAct=Date.now();partyStop()}
 /* ===== Bursdagsfest på kvileskjermen: rakettar og ballongar ===== */
