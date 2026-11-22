@@ -447,6 +447,11 @@ body[data-rest=light] #rest .ra-it.now{border-color:rgba(0,0,0,.35);background:r
 body[data-rest=light] #rest .rbday span{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12);color:#1d1d22}
 body[data-rest=light] #rest .rparty{color:#b5651d;text-shadow:none}
 body[data-rest=light] #rest .rmusic{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:#1d1d22}
+.sarch{margin-top:12px;text-align:center}
+.sarch-btn{background:none;border:1px dashed rgba(255,255,255,.2);color:var(--muted);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.sarch-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.sarch-it{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;cursor:pointer;text-decoration:line-through}
+.sarch-clear{margin-top:8px;font-size:12px}
 </style>
 </head>
 <body data-theme="winter" data-mode="day">
@@ -1719,7 +1724,8 @@ const App={
   shop(){view(shopViewFn)},
   shopAdd(inputId){const el=document.getElementById(inputId);if(el)el.focus();const n=shopAdd(el?.value);if(el){el.value='';el.focus()}updateShopLists();if(el)el.focus();if(n)toast(`🛒 La til ${n} ${n===1?'vare':'varer'}`)},
   shopQuick(q){shopAdd(q);toast('🛒 '+esc(q))},
-  shopToggle(id){const i=S.shop[id];if(i)save('shop',{...i,done:!i.done,doneAt:Date.now()})},
+  shopToggle(id){const i=S.shop[id];if(!i)return;save('shop',{...i,done:!i.done,doneAt:Date.now()});toast(i.done?`↩︎ ${esc(i.name)} er tilbake på lista`:`✓ ${esc(i.name)} – flytta til «Kjøpte»`)},
+  shopArch(){SHOP_ARCH=!SHOP_ARCH;updateShopLists()},
   shopDel(id){remove('shop',id)},
   shopClear(){shopItems().filter(i=>i.done).forEach(i=>{delete S.shop[i.id];Sync.put(`shop/${i.id}`,null)});persist();render()},
   async shopShare(){const url=shopUrl();try{if(navigator.share){await navigator.share({title:'Handleliste',url});return}}catch(e){}App.shopCopy()},
@@ -1770,20 +1776,23 @@ function shopAdd(text){const parts=String(text||'').split(/[,;\n]+/).map(s=>s.tr
     if(old)save('shop',{...old,done:false,created:Date.now()});else save('shop',{id:uid(),name,cat:catOf(name),done:false,created:Date.now()});n++});return n}
 function shopGrouped(items){const g={};items.forEach(i=>{const c=i.cat??catOf(i.name);(g[c]=g[c]||[]).push(i)});
   return Object.keys(g).map(Number).sort((a,b)=>a-b).map(c=>({c,items:g[c].sort((a,b)=>(a.done-b.done)||a.name.localeCompare(b.name,'nb'))}))}
-function shopListInner(items){return shopGrouped(items).map(g=>`<div class="sl-cat">${SHOP_CATS[g.c][0]} ${SHOP_CATS[g.c][1]}</div><div class="sl-items">`+g.items.map(i=>`<div class="li ${i.done?'done':''}"><input type="checkbox" ${i.done?'checked':''} onchange="App.shopToggle('${i.id}')" aria-label="Kjøpt"><span class="g">${esc(i.name)}</span><button class="del" onclick="App.shopDel('${i.id}')" aria-label="Fjern">✕</button></div>`).join('')+'</div>').join('')||'<div class="empty">Ingenting på lista 🎉</div>'}
-function spListInner(items){return shopGrouped(items).map(g=>`<div class="sp-cat">${SHOP_CATS[g.c][0]} ${SHOP_CATS[g.c][1]}</div>`+g.items.map(i=>`<div class="sp-it ${i.done?'done':''}" onclick="App.shopToggle('${i.id}')"><span class="ck">${i.done?'✓':''}</span><span class="nm">${esc(i.name)}</span></div>`).join('')).join('')||'<div class="empty" style="font-size:15px;margin-top:16px">Lista er tom.</div>'}
+let SHOP_ARCH=false;
+function archHtml(items,page){const done=items.filter(i=>i.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));if(!done.length)return'';
+  return `<div class="sarch"><button class="sarch-btn" onclick="event.stopPropagation();App.shopArch()">🗄️ Kjøpte (${done.length}) ${SHOP_ARCH?'▴':'▾'}</button>${SHOP_ARCH?`<div class="sarch-list">${done.map(i=>`<button class="sarch-it" onclick="App.shopToggle('${i.id}')" title="Legg tilbake på lista">↩︎ ${esc(i.name)}</button>`).join('')}</div><button class="btn sm sarch-clear" onclick="App.shopClear()">Tøm arkivet</button>`:''}</div>`}
+function shopListInner(items){const open=items.filter(i=>!i.done);return (shopGrouped(open).map(g=>`<div class="sl-cat">${SHOP_CATS[g.c][0]} ${SHOP_CATS[g.c][1]}</div><div class="sl-items">`+g.items.map(i=>`<div class="li"><input type="checkbox" onchange="App.shopToggle('${i.id}')" aria-label="Kjøpt"><span class="g">${esc(i.name)}</span><button class="del" onclick="App.shopDel('${i.id}')" aria-label="Fjern">✕</button></div>`).join('')+'</div>').join('')||'<div class="empty">Ingenting på lista 🎉</div>')+archHtml(items)}
+function spListInner(items){const open=items.filter(i=>!i.done);return (shopGrouped(open).map(g=>`<div class="sp-cat">${SHOP_CATS[g.c][0]} ${SHOP_CATS[g.c][1]}</div>`+g.items.map(i=>`<div class="sp-it" onclick="App.shopToggle('${i.id}')"><span class="ck"></span><span class="nm">${esc(i.name)}</span></div>`).join('')).join('')||'<div class="empty" style="font-size:15px;margin-top:16px">Alt er kjøpt! 🎉</div>')+archHtml(items,true)}
 /* oppdater berre lista – skrivefeltet (og tastaturet) blir verande */
 function updateShopLists(){const items=shopItems(),open=items.filter(i=>!i.done).length;
   const sl=document.querySelector('#sheet .shoplist');if(sl)sl.innerHTML=shopListInner(items);
   const shs=document.querySelector('#sheet .sh-head h2 small');if(sl&&shs)shs.textContent=open?`${open} ${open===1?'vare':'varer'} å kjøpe`:'Lista er tom';
   const pl=$('#spList');if(pl)pl.innerHTML=spListInner(items);const ps=$('#spSub');if(ps)ps.textContent=open?`${open} att å kjøpe`:'Alt er kjøpt! 🎉';
-  const sc=$('#spClear');if(sc)sc.style.display=items.some(i=>i.done)?'':'none'}
+  const sc=$('#spClear');if(sc)sc.style.display='none'}
 function shopView(){const items=shopItems(),open=items.filter(i=>!i.done).length,done=items.length-open;
   return head('🛒 Handleliste',open?`${open} ${open===1?'vare':'varer'} å kjøpe`:'Lista er tom')+`
    <form class="row" style="flex-wrap:nowrap" onsubmit="event.preventDefault();App.shopAdd('shopIn')"><input id="shopIn" placeholder="Kva treng vi? Skriv og trykk Enter" autocomplete="off" autocapitalize="sentences" enterkeyhint="enter"><button class="btn pri" type="submit">＋</button></form>
    <div class="chips" style="margin-top:10px">${SHOP_QUICK.filter(q=>!items.some(i=>!i.done&&i.name.toLowerCase()===q.toLowerCase())).map(q=>`<button class="chip" onclick="App.shopQuick('${q}')">＋ ${q}</button>`).join('')}</div>
    <div class="sec"><div class="shoplist">${shopListInner(items)}</div>
-   ${done?`<button class="btn sm" style="margin-top:6px" onclick="App.shopClear()">Fjern ${done} kjøpte</button>`:''}</div>
+</div>
    <div class="sec panel"><h3 class="lbl" style="margin-bottom:12px"><span>📱 Ta med lista i butikken</span></h3>
      <div class="qrbox"><div class="qr" id="qr"><span style="color:#333;font-size:13px">QR-kode…</span></div>
      <div style="flex:1;min-width:220px"><p style="font-weight:600">Skann koden med mobilkameraet, eller del lenka:</p><p class="hint" style="word-break:break-all">${esc(shopUrl())}</p>
