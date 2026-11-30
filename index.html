@@ -455,6 +455,15 @@ body[data-rest=light] #rest .rmusic{background:rgba(0,0,0,.05);border-color:rgba
 /* minusgrader i blått på kvileskjermen */
 #rest .rtemp .cold{color:#5aa9ff!important;text-shadow:0 0 30px rgba(90,169,255,.25)}
 body[data-rest=light] #rest .rtemp .cold{color:#1f6fd6!important;text-shadow:none}
+.rjoke{max-width:min(640px,88vw);text-align:center;padding:10px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.rjoke:empty{display:none}
+.rj-h{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:600;margin-bottom:4px}
+.rj-q{font-size:clamp(16px,1.8vw,22px);font-weight:600;line-height:1.3}
+.rj-a{font-size:clamp(15px,1.6vw,20px);margin-top:4px;color:var(--accent);font-weight:700}
+body[data-rest=dark] #rest .rjoke{background:rgba(255,70,40,.05);border-color:rgba(255,70,40,.15);color:var(--rr2)}
+body[data-rest=dark] #rest .rj-a{color:var(--rr)}
+body[data-rest=light] #rest .rjoke{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:#1d1d22}
+body[data-rest=light] #rest .rj-a{color:#b5651d}
 </style>
 </head>
 <body data-theme="winter" data-mode="day">
@@ -511,7 +520,7 @@ body[data-rest=light] #rest .rtemp .cold{color:#1f6fd6!important;text-shadow:non
 <section id="shopPage" aria-label="Handleliste"></section>
 <div id="rest" onclick="App.wake()" aria-label="Kvilemodus – trykk for å vekkje"><canvas id="restFx"></canvas><div class="inner" id="restInner"><div class="rparty" id="rparty"></div><div class="rbday" id="rbday"></div>
   <div class="rclock" id="rclock"></div><div class="rdate" id="rdate"></div><div class="ragenda" id="ragenda"></div>
-  <div class="rtemp" id="rtemp"></div><div class="rmusic" id="rmusic"></div></div></div>
+  <div class="rtemp" id="rtemp"></div><div class="rjoke" id="rjoke"></div><div class="rmusic" id="rmusic"></div></div></div>
 
 <script>
 'use strict';
@@ -1832,8 +1841,11 @@ function renderRest(){const d=new Date(),f=v=>(+v).toFixed(1).replace('.',',');l
   else if(WX.cur)t+=`<div><div class="big${cc(WX.cur.temp)}">${WX.cur.temp}°</div><small>Ute · Yr</small></div>`;
   if(NA.in&&NA.in.Temperature!=null)t+=`<div><div class="med${cc(NA.in.Temperature)}">${f(NA.in.Temperature)}°</div><small>${esc(NA.in.name||'Inne')}</small></div>`;
   if(WX.cur)t+=`<div><div class="med">${sym(WX.cur.symbol)[0]}</div><small>${esc(sym(WX.cur.symbol)[1])}</small></div>`;
-  if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestAgenda(d);$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+  if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestAgenda(d);renderRestJoke();$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const dx=Math.round(Math.sin(d.getMinutes()/9)*14),dy=Math.round(Math.cos(d.getMinutes()/7)*12);$('#restInner').style.transform=`translate(${dx}px,${dy}px)`;}
+function renderRestJoke(){const el=$('#rjoke');if(!el||typeof JOKES==='undefined')return;
+  const i=jokeI==null?((dayNo()*7)%JOKES.length+JOKES.length)%JOKES.length:jokeI;const [q,a]=JOKES[i%JOKES.length];
+  el.innerHTML=`<div class="rj-h">😄 Dagens vits</div><div class="rj-q">${esc(q)}</div><div class="rj-a">${esc(a)}</div>`}
 /* resten av dagen på kvileskjermen */
 function renderRestAgenda(d=new Date()){const el=$('#ragenda');if(!el)return;const now=hm(d);
   const its=itemsForDay(d).filter(x=>x.kind!=='bday'&&(!x.time||(x.endTime||x.time)>=now));
