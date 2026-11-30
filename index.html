@@ -452,6 +452,9 @@ body[data-rest=light] #rest .rmusic{background:rgba(0,0,0,.05);border-color:rgba
 .sarch-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .sarch-it{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;cursor:pointer;text-decoration:line-through}
 .sarch-clear{margin-top:8px;font-size:12px}
+/* minusgrader i blått på kvileskjermen */
+#rest .rtemp .cold{color:#5aa9ff!important;text-shadow:0 0 30px rgba(90,169,255,.25)}
+body[data-rest=light] #rest .rtemp .cold{color:#1f6fd6!important;text-shadow:none}
 </style>
 </head>
 <body data-theme="winter" data-mode="day">
@@ -1824,9 +1827,10 @@ function renderRestMusic(){const el=$('#rmusic');if(!el)return;let html='';
       html=`${img?`<img src="${esc(img)}" alt="">`:'<span class="ph">🔊</span>'}<div style="min-width:0"><div class="t"><span class="eq"><i></i><i></i><i></i></span>${esc(tr.name||m.container?.name||'Spelar')}</div><div class="a">${esc(tr.artist?.name||'')}${tr.artist?.name?' · ':''}${esc(soGroupName(g))}</div></div>`}}
   if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
 function renderRest(){const d=new Date(),f=v=>(+v).toFixed(1).replace('.',',');let t='';
-  if(NA.out&&NA.out.Temperature!=null)t+=`<div><div class="big">${f(NA.out.Temperature)}°${NA.out.temp_trend==='up'?'<span style="font-size:.4em">↗</span>':NA.out.temp_trend==='down'?'<span style="font-size:.4em">↘</span>':''}</div><small>🏠 Ute</small></div>`;
-  else if(WX.cur)t+=`<div><div class="big">${WX.cur.temp}°</div><small>Ute · Yr</small></div>`;
-  if(NA.in&&NA.in.Temperature!=null)t+=`<div><div class="med">${f(NA.in.Temperature)}°</div><small>${esc(NA.in.name||'Inne')}</small></div>`;
+  const cc=v=>+v<0?' cold':'';
+  if(NA.out&&NA.out.Temperature!=null)t+=`<div><div class="big${cc(NA.out.Temperature)}">${f(NA.out.Temperature)}°${NA.out.temp_trend==='up'?'<span style="font-size:.4em">↗</span>':NA.out.temp_trend==='down'?'<span style="font-size:.4em">↘</span>':''}</div><small>🏠 Ute</small></div>`;
+  else if(WX.cur)t+=`<div><div class="big${cc(WX.cur.temp)}">${WX.cur.temp}°</div><small>Ute · Yr</small></div>`;
+  if(NA.in&&NA.in.Temperature!=null)t+=`<div><div class="med${cc(NA.in.Temperature)}">${f(NA.in.Temperature)}°</div><small>${esc(NA.in.name||'Inne')}</small></div>`;
   if(WX.cur)t+=`<div><div class="med">${sym(WX.cur.symbol)[0]}</div><small>${esc(sym(WX.cur.symbol)[1])}</small></div>`;
   if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestAgenda(d);$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const dx=Math.round(Math.sin(d.getMinutes()/9)*14),dy=Math.round(Math.cos(d.getMinutes()/7)*12);$('#restInner').style.transform=`translate(${dx}px,${dy}px)`;}
