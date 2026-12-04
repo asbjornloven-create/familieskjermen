@@ -464,6 +464,49 @@ body[data-rest=dark] #rest .rjoke{background:rgba(255,70,40,.05);border-color:rg
 body[data-rest=dark] #rest .rj-a{color:var(--rr)}
 body[data-rest=light] #rest .rjoke{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:#1d1d22}
 body[data-rest=light] #rest .rj-a{color:#b5651d}
+
+/* kvileskjerm: klokke øvst, vêr + 48 t til venstre, resten av dagen til høgre, vits nedst */
+#rest .inner{width:min(1500px,94vw);gap:2.4vh}
+#rest .rtop{display:flex;flex-direction:column;align-items:center}
+#rest .rclock{font-size:clamp(90px,19vh,240px)}
+#rest .rdate{margin-top:.4vh}
+.rmid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3vw;width:100%;align-items:start}
+.rwx,.rday{min-width:0;padding:2vh 1.6vw;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.rcap,.ra-h{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:600;text-align:left;margin-bottom:1vh}
+#rest .rtemp{justify-content:flex-start;gap:3vw}
+#rest .rtemp .big{font-size:clamp(48px,8.5vh,100px)}
+#rest .rtemp .med{font-size:clamp(26px,4.4vh,48px)}
+#rest .rtemp small{font-size:clamp(11px,1.5vh,15px);margin-top:6px}
+.rfc{margin-top:2vh}
+.rfc .fch{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:600;margin-bottom:.6vh}
+.rfc svg{display:block;width:100%;height:clamp(44px,7vh,80px);overflow:visible}
+.rfc .ln{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.rfc .ar{fill:currentColor;opacity:.08}
+.rfc .z{stroke:#5aa9ff;stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.rfc .zt{fill:#5aa9ff;font:600 11px Outfit,sans-serif;opacity:.8}
+.rfc .nt{stroke:currentColor;stroke-width:1;opacity:.18}
+.rfc .cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center;margin-top:.6vh}
+.rfc .c{display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums;min-width:0}
+.rfc .dn{font-size:clamp(10px,1.3vh,13px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;min-height:1.3em}
+.rfc .hr{font-size:clamp(11px,1.4vh,14px);opacity:.6}
+.rfc .ic{font-size:clamp(20px,3.2vh,32px);line-height:1.15}
+.rfc .tp{font-size:clamp(15px,2.1vh,22px);font-weight:700}
+.rfc .pr{font-size:clamp(10px,1.3vh,13px);opacity:.7;min-height:1.3em}
+#rest .rfc .cold{color:#5aa9ff!important}
+body[data-rest=light] #rest .rfc .cold{color:#1f6fd6!important}
+#rest .ragenda{margin-top:0;min-width:0;max-width:none;width:100%}
+#rest .ra-h{text-align:left}
+#rest .ra-it{font-size:clamp(15px,2.2vh,21px);padding:1vh 14px}
+#rest .ra-t{min-width:6.6em}
+.ra-none{opacity:.6;font-size:clamp(15px,2vh,19px);padding:1vh 0}
+#rest .rjoke{max-width:min(1100px,94vw);width:100%;padding:1.2vh 2vw}
+.rj-en{font-size:clamp(12px,1.5vh,15px);opacity:.55;margin-top:4px;font-style:italic}
+.rj-src{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.4;margin-top:4px}
+body[data-rest=dark] #rest .rwx,body[data-rest=dark] #rest .rday{background:rgba(255,70,40,.035);border-color:rgba(255,70,40,.12);color:var(--rr2)}
+body[data-rest=dark] #rest .rcap{color:var(--rr3)}
+body[data-rest=light] #rest .rwx,body[data-rest=light] #rest .rday{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08);color:#1d1d22}
+body[data-rest=light] #rest .rcap{color:#5b5b66;opacity:1}
+@media (max-aspect-ratio:1/1){.rmid{grid-template-columns:1fr;gap:1.6vh}#rest .inner{gap:1.6vh}#rest .rclock{font-size:clamp(76px,10.5vh,180px)}#rest .rtemp .big{font-size:clamp(44px,6.5vh,90px)}.rwx,.rday{padding:1.4vh 3vw}#rest .ra-it{padding:.7vh 14px}}
 </style>
 </head>
 <body data-theme="winter" data-mode="day">
@@ -519,8 +562,10 @@ body[data-rest=light] #rest .rj-a{color:#b5651d}
 <div id="toast"></div>
 <section id="shopPage" aria-label="Handleliste"></section>
 <div id="rest" onclick="App.wake()" aria-label="Kvilemodus – trykk for å vekkje"><canvas id="restFx"></canvas><div class="inner" id="restInner"><div class="rparty" id="rparty"></div><div class="rbday" id="rbday"></div>
-  <div class="rclock" id="rclock"></div><div class="rdate" id="rdate"></div><div class="ragenda" id="ragenda"></div>
-  <div class="rtemp" id="rtemp"></div><div class="rjoke" id="rjoke"></div><div class="rmusic" id="rmusic"></div></div></div>
+  <div class="rtop"><div class="rclock" id="rclock"></div><div class="rdate" id="rdate"></div></div>
+  <div class="rmid"><div class="rwx"><div class="rcap">🏠 Målt no</div><div class="rtemp" id="rtemp"></div><div class="rfc" id="rfc"></div></div>
+  <div class="rday"><div class="ragenda" id="ragenda"></div></div></div>
+  <div class="rmusic" id="rmusic"></div><div class="rjoke" id="rjoke"></div></div></div>
 
 <script>
 'use strict';
@@ -1198,7 +1243,16 @@ const FUN=['Blåkvalen er det største dyret som nokon gong har levd på jorda.'
 'På Svalbard er det mørketid frå slutten av oktober til midten av februar.','Noreg har ei av dei lengste kystlinjene i verda når ein reknar med alle øyane.','Vatn kan vere fast (is), flytande og gass (damp).',
 'Ein kolibri slår med vengene fleire titals gonger i sekundet.'];
 const FUN_EXTRA=['Ein dag på Venus varer lenger enn eitt år på Venus.','Bananar er bær, men det er ikkje jordbær.','Haiar fanst på jorda før det fanst tre.','Kroppen til eit vaksent menneske har 206 bein.','Ein snigel kan sove i opptil tre år.','Kattar kan ikkje smake søtt.','Eiffeltårnet kan bli opptil 15 cm høgare om sommaren fordi jarnet utvidar seg i varmen.','Ein strutse har auge som er større enn hjernen sin.','Månen fjernar seg frå jorda med om lag 3,8 cm i året.','Det finst fleire mogelege sjakkparti enn det finst atom i det synlege universet.','Kolibriar er dei einaste fuglane som kan fly baklengs.','Hjartet ditt slår om lag 100 000 gonger i døgnet.','Ein blåkval sitt hjarte er omtrent like stort som ein liten bil.','Lyset frå sola brukar om lag 8 minutt og 20 sekund til jorda.','Isbjørnar har svart hud under den kvite pelsen.','Noreg har over 1000 fjordar.','Sognefjorden er den lengste fjorden i Noreg – over 200 km lang.','Jostedalsbreen er den største breen på fastlands-Europa.','Ein sjøstjerne har ikkje hjerne.','Kyr kan få bestevener og blir rolegare når dei står saman med dei.','Ein maur kan bere opptil 50 gonger si eiga vekt.','Ein sommarfugl smakar med føtene.','Oktopusar har tre hjarte og blått blod.','Det regnar diamantar på Neptun og Uranus, trur forskarane.','Mount Everest veks nokre millimeter kvart år.','Ein elefant kan ikkje hoppe.','Giraffar har like mange nakkevirvlar som menneske – sju.','Sjiraffen har ei tunge som kan vere nesten 50 cm lang.','Ein flodhest kan springe fortare enn eit menneske.','Nokre pingvinar fri ved å gje ein fin stein til den dei likar.','Jorda er ikkje heilt rund – ho er litt flattrykt ved polane.','Saturn er så lett at han hadde flote i vatn om det fanst eit stort nok basseng.','Ein dag på jorda var berre om lag 6 timar lang då jorda var ung.','Menneske og bananar har om lag 60 % av gena felles.','Fingeravtrykka til koalaer liknar overraskande mykje på fingeravtrykka til menneske.','Ei sky kan vege fleire hundre tonn.','Lyn er om lag fem gonger varmare enn overflata på sola.','Den eldste kjende trea i verda er over 4800 år gammal.','Ein snøfnugg har nesten alltid seks armar.','Grønland er verdas største øy som ikkje er eit kontinent.','Det er meir enn 400 000 innsjøar i Noreg.','Norsk laks blir eten i over 100 land.','Ostehøvelen vart funnen opp av nordmannen Thor Bjørklund i 1925.','Bindersen blir ofte kalla ei norsk oppfinning – Johan Vaaler tok patent på ein variant i 1899.','Ein spurv har fleire nakkevirvlar enn ein sjiraff.','Hjernen brukar om lag 20 % av all energien kroppen din brukar.','Du blinkar om lag 15–20 gonger i minuttet.','Ein vaksen person har om lag 5 liter blod i kroppen.','Neglene på fingrane veks fortare enn på tærne.','Hår veks om lag 1 cm i månaden.','Nokre skilpadder kan ta opp oksygen gjennom baken når dei ligg i dvale under vatn.','Ein kråke kan kjenne att andlet og hugse folk som har vore slemme mot ho.','Rotter ler når dei blir kitla.','Det tek om lag 1,3 sekund for lyset å gå frå månen til jorda.','Pluto vart rekna som planet fram til 2006.','Jupiter har over 90 kjende månar.','Ein tusenbein har sjeldan nøyaktig tusen bein.','Hundar kan lukte om lag 10 000 gonger betre enn menneske.','Kattar søv om lag 12–16 timar i døgnet.','Ein hest kan sove ståande.','Det finst om lag 8 milliardar menneske på jorda.','Ein appelsin er eigentleg ein krysning mellom pomelo og mandarin.','Gulrøter var opphavleg lilla eller gule – dei oransje kom frå Nederland.','Honningbier dansar for å fortelje kvarandre kvar blomane er.','Ei bie må besøkje om lag to millionar blomar for å lage 0,5 kg honning.','Nordlyset oppstår når partiklar frå sola treffer atmosfæren.','Svalbard har fleire isbjørnar enn menneske – omtrent.','Skiløping er fleire tusen år gammalt – det finst helleristningar av skiløparar i Noreg.','Lofoten har eit mildt klima fordi Golfstraumen fører varmt vatn nordover.','Det høgaste fjellet i Noreg er Galdhøpiggen på 2469 meter.','Kvalhaien er den største fisken i verda.','Ein sjøhest-far er den som ber ungane.','Ei kråkebolle har tenner på undersida.','Det finst fleire tre på jorda enn stjerner i Mjølkevegen, meiner forskarane.'];
-const JOKES=[['Kvifor kan ikkje syklar stå av seg sjølve?','Dei er to-trøytte.'],['Kva seier den eine veggen til den andre?','Vi møtest i hjørnet!'],['Kva kallar du ein bjørn utan tenner?','Ein gummibjørn.'],['Kvifor sit fisken i klasserommet?','Han går på skule!'],['Kva er det som går og går, men aldri kjem fram til døra?','Klokka.'],['Kva seier null til åtte?','Fint belte!'],['Kvifor er tomaten raud?','Han såg salatdressingen!'],['Kva kallar du ein dinosaur som søv?','Ein dino-snorkar.'],['Kvifor kom kua inn i kinoen?','Ho ville sjå ein ku-medie.'],['Kva har fire bein, men kan ikkje gå?','Eit bord.'],['Kva gjer ein snømann når han er lei seg?','Han smeltar i tårer.'],['Kva er gult og kan ikkje symje?','Ein gravemaskin.'],['Kvifor er havet så salt?','Fordi fiskane aldri vil dele potetgullet sitt.'],['Kva får du om du krysser ein ku og ein trampoline?','Milkshake.'],['Kvifor tok skjelettet ikkje med seg venner på festen?','Han hadde ingen kropp å ta med.'],['Kva kallar du ein gris som kan karate?','Ein svinekotelett.'],['Kvifor vart blyanten trist?','Han hadde ikkje noko poeng.'],['Kva gjer ein elefant i snøen?','Han lagar elefant-englar.'],['Kvifor tek fuglen aldri bussen?','Han har vengjer.'],['Kva sa havet til stranda?','Ingenting – det berre vinka.'],['Kvifor er det aldri sulten på månen?','Fordi han alltid er full.'],['Kva seier den store skorsteinen til den vesle?','Du er for ung til å røykje!'],['Korleis får ein ein elefant inn i eit kjøleskap?','Opne døra, sett han inn, lukk døra.'],['Kva heiter den kjekkaste fisken i havet?','Flott-fisk.'],['Kvifor kan ikkje leopardar gøyme seg?','Dei er alltid prikka ut.'],['Kva gjer ein vampyr på kjøkenet?','Han lagar blod-pølse.'],['Kva kallar du ein dinosaur med eit stort ordforråd?','Ein tesaurus.'],['Kvifor er matematikkboka alltid trøytt?','Ho har for mange oppgåver.'],['Kva får du når du krysser ein snømann med ein vampyr?','Frostbitt.'],['Kva seier ein pingvin når han helsar?','Is-glad i deg!'],['Kvifor tek trollet med seg stige på skulen?','Han skulle til høgare utdanning.'],['Kva er det beste med å bu i Sogndal?','Utsikta – og at du alltid har ein fjord å skulde på når du er sein.'],['Kvifor likar ikkje sjøen å gå på besøk?','Han blir lett sjøsjuk.'],['Kva seier kaffien til mjølka?','Du gjer meg komplett!'],['Kvifor vart klokka sendt på gangen?','Ho tikka i timen.'],['Kva kallar du ein sau utan bein?','Ei sky.'],['Kva seier nissen når han går baklengs?','Oh oh oh!'],['Kvifor er sola så smart?','Ho har over 5000 grader.'],['Kva gjer ein hund med pengar?','Han legg dei i bjeffe-banken.'],['Kvifor kan ikkje ein hjort gå til tannlegen?','Han har berre horn.'],['Kva kallar du ein bjørn som står i regnet?','Ein dryppbjørn.'],['Kvifor lagde bakaren så mykje brød?','Han ville tene mykje deig.'],['Kva seier eit kålhovud når det er glad?','Eg er heilt kål på deg!'],['Kvifor gjekk biene på streik?','Dei ville ha meir honorar.'],['Kvifor gjekk skjelettet ikkje i bassenget?','Det hadde ikkje mage til det.'],['Kvifor er det så lite plass på månen?','Han er full kvar fjortande dag.'],['Kva sa den eine skoen til den andre?','Vi to er eit par!'],['Kva kallar du ein ku utan bein?','Kjøttdeig.'],['Kvifor spelar ikkje fiskar tennis?','Dei er redde for nettet.'],['Kva seier ein magnet til ein annan?','Eg trur vi har ein tiltrekking.'],['Kvifor tok mannen med seg stige i baren?','Han høyrde at drikkane var på huset.'],['Kva får du om du set ei and i ein mikrobølgjeomn?','Kvakk-popcorn.'],['Kvifor fekk astronauten ikkje plass på festen?','Det var ikkje meir rom.'],['Kva er det minste rommet i verda?','Eit sopp-rom – det er berre plass til ein sopp.'],['Kvifor er bøker så gode vener?','Dei har alltid ei historie å fortelje.'],['Kva seier ein bil når han møter ein annan bil?','Hyggeleg å møte deg – du ser hjul-fin ut!'],['Kvifor blei vindauget trist?','Det hadde for mange ruter å passe på.'],['Kva gjer ein snømann om sommaren?','Han går på ferie i fryseboksen.'],['Kvifor kan ikkje ein klokke gå på kino?','Ho er alltid opptatt med tida.'],['Kva seier mamma-tomaten til baby-tomaten som heng etter?','Ketchup!'],['Kvifor vart edderkoppen dataekspert?','Han var så god på nettet.']];
+/* vitsar frå JokeAPI (jokeapi.dev) – henta via Google-skriptet og omsette til norsk, same liste på alle skjermar same dag */
+const JK={list:LS.get('fam_jokes',{}).list||[],day:LS.get('fam_jokes',{}).day||'',busy:false};
+async function loadJokes(force){const t=ymd(new Date());if(!force&&JK.day===t&&JK.list.length)return;if(JK.busy)return;JK.busy=true;
+  try{let r=null;try{r=await gasCall({action:'jokes',dag:t})}catch(e){}
+    let list=(r&&r.jokes||[]).filter(x=>x.qEn&&x.aEn).map(x=>({q:x.q||x.qEn,a:x.a||x.aEn,qEn:x.qEn,aEn:x.aEn,id:x.id}));
+    if(!list.length){const j=await fetch('https://v2.jokeapi.dev/joke/Misc,Pun,Spooky,Christmas?type=twopart&safe-mode&amount=10&blacklistFlags=nsfw,religious,political,racist,sexist,explicit').then(x=>x.json());
+      list=(j.jokes||[]).map(x=>({q:x.setup,a:x.delivery,qEn:x.setup,aEn:x.delivery,id:x.id}))}
+    if(list.length){list.sort((a,b)=>a.id-b.id);JK.list=list;JK.day=t;LS.set('fam_jokes',{day:t,list});jokeI=null;jokeStage=0;renderJoke(true);if(typeof restOn!=='undefined'&&restOn)renderRestJoke()}}
+  catch(e){}finally{JK.busy=false}}
+function jokeAt(i){const L=JK.list;if(!L.length)return null;return L[((i%L.length)+L.length)%L.length]}
 
 const ALLFACTS=[...FUN,...FUN_EXTRA];
 /* fakta-kortstokk: same rekkjefølgje lagra, slik at det går lenge før noko kjem att */
@@ -1207,13 +1261,16 @@ function factsForToday(n){let dk=LS.get('fam_factdeck',null);
   const t=ymd(new Date());if(dk.day!==t){if(dk.day)dk.pos=(dk.pos+n)%dk.order.length;dk.day=t;LS.set('fam_factdeck',dk)}
   const out=[];for(let k=0;k<n;k++)out.push(ALLFACTS[dk.order[(dk.pos+k)%dk.order.length]]);return out}
 /* dagens vits – same vits på alle einingar same dag */
-let jokeI=null,jokeShow=false,jokeT=null;
+let jokeI=null,jokeStage=0,jokeT=null;
 function dayNo(d=new Date()){return Math.floor((sod(d).getTime()-new Date(2026,0,1).getTime())/864e5)}
-function renderJoke(instant){const b=$('#jokeBody');if(!b)return;if(jokeI==null)jokeI=((dayNo()*7)%JOKES.length+JOKES.length)%JOKES.length;
-  const [q,a]=JOKES[jokeI%JOKES.length];
-  const put=()=>{b.innerHTML=`<div class="txt jq">${esc(q)}</div><div class="txt ja ${jokeShow?'on':''}">${jokeShow?esc(a):'Trykk for svaret 👆'}</div>`;b.classList.remove('fade')};
+function jokeIdx(){if(jokeI==null)jokeI=JK.list.length?(dayNo()*3)%JK.list.length:0;return jokeI}
+function renderJoke(instant){const b=$('#jokeBody');if(!b)return;const no=$('#jokeNo');if(no)no.textContent=JK.list.length?'JokeAPI':'';
+  const j=jokeAt(jokeIdx());clearTimeout(jokeT);
+  if(!j){b.innerHTML=`<div class="txt" style="color:var(--muted)">Hentar vits frå JokeAPI…</div>`;return}
+  const put=()=>{b.innerHTML=jokeStage===2?`<div class="txt jq">🇬🇧 ${esc(j.qEn)}</div><div class="txt ja on">${esc(j.aEn)}</div>`
+      :`<div class="txt jq">${esc(j.q)}</div><div class="txt ja ${jokeStage?'on':''}">${jokeStage?esc(j.a):'Trykk for svaret 👆'}</div>`;b.classList.remove('fade')};
   if(instant)put();else{b.classList.add('fade');setTimeout(put,500)}
-  clearTimeout(jokeT);if(!jokeShow)jokeT=setTimeout(()=>{jokeShow=true;renderJoke(true)},15000)}
+  if(!jokeStage)jokeT=setTimeout(()=>{jokeStage=1;renderJoke(true)},15000)}
 function wikiClean(t){return t.replace(/<ref[^>]*\/>/g,'').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g,'').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:Fil|File|Bilde|Image):[^\]]*\]\]/gi,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/\[https?:\/\/\S+\s([^\]]+)\]/g,'$1').replace(/'{2,}/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()}
 function parseNameday(w){const m=w.match(/=+\s*(?:Navnedag|Namnedag|Namnedagar)\s*=+\s*\n(?:\s*\n)?([^\n=][^\n]*)/i);return m?wikiClean(m[1]).replace(/\.$/,''):''}
 function parseWiki(w){
@@ -1753,7 +1810,7 @@ const App={
     for(const e of ev)if(await gasMirror('events',e.id,true))ok++;for(const t of tr)if(await gasMirror('trainings',t.id,true))ok++;
     await loadGas();toast(`✅ ${ok} lagt inn i Google Kalender`)},
   gasOff(){S.settings.gasUrl='';GAS.events=[];GAS.ok=false;saveSettings();if(stack.length)$('#sheet').innerHTML=settingsView()},
-  nextJoke(){if(!jokeShow){jokeShow=true;renderJoke(true)}else{jokeI=(jokeI+1)%JOKES.length;jokeShow=false;renderJoke()}},
+  nextJoke(){if(!JK.list.length){loadJokes(true);return}if(jokeStage<2){jokeStage++;renderJoke(true)}else{jokeI=(jokeIdx()+1)%JK.list.length;jokeStage=0;renderJoke()}if(restOn)renderRestJoke()},
   nextHist(){if(HIST.length){histI++;renderHist()}},
   pinKey,
   async kiosk(){const de=document.documentElement;
@@ -1841,17 +1898,39 @@ function renderRest(){const d=new Date(),f=v=>(+v).toFixed(1).replace('.',',');l
   else if(WX.cur)t+=`<div><div class="big${cc(WX.cur.temp)}">${WX.cur.temp}°</div><small>Ute · Yr</small></div>`;
   if(NA.in&&NA.in.Temperature!=null)t+=`<div><div class="med${cc(NA.in.Temperature)}">${f(NA.in.Temperature)}°</div><small>${esc(NA.in.name||'Inne')}</small></div>`;
   if(WX.cur)t+=`<div><div class="med">${sym(WX.cur.symbol)[0]}</div><small>${esc(sym(WX.cur.symbol)[1])}</small></div>`;
-  if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestAgenda(d);renderRestJoke();$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+  if(restOn)partyCheck();$('#rtemp').innerHTML=t;renderRestFc();renderRestAgenda(d);renderRestJoke();$('#rdate').textContent=`${cap(DAYS[d.getDay()])} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const dx=Math.round(Math.sin(d.getMinutes()/9)*14),dy=Math.round(Math.cos(d.getMinutes()/7)*12);$('#restInner').style.transform=`translate(${dx}px,${dy}px)`;}
-function renderRestJoke(){const el=$('#rjoke');if(!el||typeof JOKES==='undefined')return;
-  const i=jokeI==null?((dayNo()*7)%JOKES.length+JOKES.length)%JOKES.length:jokeI;const [q,a]=JOKES[i%JOKES.length];
-  el.innerHTML=`<div class="rj-h">😄 Dagens vits</div><div class="rj-q">${esc(q)}</div><div class="rj-a">${esc(a)}</div>`}
+function renderRestJoke(){const el=$('#rjoke');if(!el)return;const j=jokeAt(jokeIdx());
+  if(!j){el.innerHTML='';return}
+  const h=`<div class="rj-h">😄 Dagens vits</div><div class="rj-q">${esc(j.q)}</div><div class="rj-a">${esc(j.a)}</div>${j.qEn!==j.q?`<div class="rj-en">🇬🇧 ${esc(j.qEn)} – ${esc(j.aEn)}</div>`:''}<div class="rj-src">Kjelde: JokeAPI · jokeapi.dev</div>`;
+  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
+/* vêrmelding neste 48 timar på kvileskjermen (Yr) */
+function renderRestFc(){const el=$('#rfc');if(!el)return;if(!WX.data){el.innerHTML='';return}
+  const ts=WX.data.properties.timeseries,now=Date.now();let i0=ts.findIndex(t=>new Date(t.time).getTime()>now-30*60e3);if(i0<0)i0=0;
+  const t0=new Date(ts[i0].time).getTime(),hrs=[];for(let k=i0;k<ts.length;k++){const h=(new Date(ts[k].time).getTime()-t0)/36e5;if(h>48)break;hrs.push({h,v:ts[k].data.instant.details.air_temperature})}
+  if(hrs.length<4){el.innerHTML='';return}
+  const W=480,H=70,mn=Math.min(...hrs.map(p=>p.v)),mx=Math.max(...hrs.map(p=>p.v)),sp=Math.max(2,mx-mn),pad2=8;
+  const X=h=>h/48*W,Y=v=>pad2+(1-(v-mn)/sp)*(H-2*pad2);
+  const pts=hrs.map(p=>`${X(p.h).toFixed(1)},${Y(p.v).toFixed(1)}`);
+  let svg=`<path class="ar" d="M${pts[0]} L${pts.join(' L')} L${X(hrs[hrs.length-1].h).toFixed(1)},${H} L0,${H}Z"/>`;
+  for(let k=1;k<8;k++)svg+=`<line class="nt" x1="${X(k*6)}" x2="${X(k*6)}" y1="0" y2="${H}"/>`;
+  if(mn<0&&mx>0){const y=Y(0).toFixed(1);svg+=`<line class="z" x1="0" x2="${W}" y1="${y}" y2="${y}"/><text class="zt" x="${W+4}" y="${(+y+4).toFixed(1)}">0°</text>`}
+  svg+=`<path class="ln" d="M${pts.join(' L')}"/>`;
+  const cc=v=>v<0?' cold':'';let cols='',lastD=null;
+  for(let k=0;k<8;k++){const tt=t0+k*6*36e5,d=new Date(tt);const seg=ts.filter(t=>{const x=new Date(t.time).getTime();return x>=tt&&x<tt+6*36e5});if(!seg.length)break;
+    const first=seg[0],code=(first.data.next_6_hours||first.data.next_1_hours||{}).summary?.symbol_code||'';
+    let pr=first.data.next_6_hours?.details?.precipitation_amount;if(pr==null)pr=seg.reduce((a,t)=>a+(t.data.next_1_hours?.details?.precipitation_amount||0),0);
+    const temps=seg.map(t=>t.data.instant.details.air_temperature),tx=Math.round(Math.max(...temps)),tn=Math.round(Math.min(...temps));
+    const dk=ymd(d),dn=k===0?'No':dk!==lastD?DSHORT[d.getDay()]:'';lastD=dk;
+    cols+=`<div class="c"><span class="dn">${esc(dn)}</span><span class="hr">kl ${pad(d.getHours())}</span><span class="ic">${sym(code)[0]}</span><span class="tp"><span class="${cc(tx)}">${tx}°</span></span><span class="pr">${pr>=0.1?pr.toFixed(1).replace('.',',')+' mm':''}</span></div>`}
+  const h=`<div class="fch"><span>Neste 48 timar</span><span>${Math.round(mn)}° – ${Math.round(mx)}° · Yr</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg><div class="cols">${cols}</div>`;
+  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
 /* resten av dagen på kvileskjermen */
 function renderRestAgenda(d=new Date()){const el=$('#ragenda');if(!el)return;const now=hm(d);
   const its=itemsForDay(d).filter(x=>x.kind!=='bday'&&(!x.time||(x.endTime||x.time)>=now));
   const allday=its.filter(x=>!x.time),timed=its.filter(x=>x.time).sort((a,b)=>a.time.localeCompare(b.time));
-  const list=[...allday,...timed];if(!list.length){el.innerHTML='';return}
-  const max=5,show=list.slice(0,max);
+  const list=[...allday,...timed];if(!list.length){el.innerHTML=`<div class="ra-h">Resten av dagen</div><div class="ra-none">Ingen fleire avtalar i dag 🎉</div>`;return}
+  const max=7,show=list.slice(0,max);
   el.innerHTML=`<div class="ra-h">Resten av dagen</div>`+show.map(x=>{const ms=(x.members||[]).map(id=>S.members[id]).filter(Boolean);
     const going=x.time&&x.time<=now&&(x.endTime||'')>=now;
     return `<div class="ra-it ${going?'now':''}"><span class="ra-t">${x.time?esc(x.time)+(x.endTime?'–'+esc(x.endTime):''):'Heile dagen'}</span><span class="ra-n">${x.emoji||''} ${esc(x.title)}</span>${ms.length?`<span class="ra-d">${ms.map(m=>`<i style="background:${esc(m.color)}"></i>`).join('')}</span>`:''}</div>`}).join('')
@@ -1920,7 +1999,7 @@ function tick(force){
   renderClock();const now=new Date(),mk=hm(now);
   if(restOn)renderRestClock();else if(+L.restMin>0&&Date.now()-lastAct>L.restMin*60e3&&!document.body.classList.contains('shopmode'))showRest();
   if(mk!==lastMin||force){lastMin=mk;
-    if(ymd(now)!==lastDay){lastDay=ymd(now);calMonth=null;loadHistory();loadSun();jokeI=null;jokeShow=false;renderJoke()}
+    if(ymd(now)!==lastDay){lastDay=ymd(now);calMonth=null;loadHistory();loadSun();jokeI=null;jokeStage=0;loadJokes();renderJoke()}
     applyTheme();renderTop();renderFamily();if(restOn)renderRest();
     if(now.getMinutes()%5===0||force){renderAgenda();renderCal();renderSoon()}
     if(now.getMinutes()%30===0)loadWeather();
@@ -1942,7 +2021,7 @@ setInterval(()=>{if(!document.hidden){loadNetatmo();loadGcal();loadPlaces()}},10
 setInterval(()=>{if(!document.hidden)loadGas()},3*60e3);
 setInterval(tick,1000);
 setInterval(()=>{if(HIST.length>1&&!document.hidden){histI++;renderHist()}},20000);
-renderJoke(true);
+renderJoke(true);loadJokes();
 if(Sync.base())Sync.pull();
 setInterval(()=>{if(Sync.base()&&!document.hidden)Sync.pull()},20000);
 if(firstRun&&location.hash!=='#handleliste')setTimeout(()=>toast('👋 Velkomen! Trykk ⚙️ for å leggje inn familien.'),1200);
