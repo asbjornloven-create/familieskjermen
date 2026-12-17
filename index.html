@@ -2055,6 +2055,20 @@ setInterval(()=>{if(SP.tok&&!document.hidden){if(stack.length&&stack[stack.lengt
 setInterval(()=>{if(!document.hidden){loadNetatmo();loadGcal();loadPlaces()}},10*60e3);
 setInterval(()=>{if(!document.hidden)loadGas()},3*60e3);
 setInterval(tick,1000);
+/* ============ Automatisk oppdatering ============
+   Sjekkar kvart 10. minutt om det ligg ein ny versjon av sida på nettet.
+   Finst det ein, lastar skjermen seg på nytt når han står på kvileskjermen,
+   eller når ingen har rørt han på 3 minutt (og ingen skriv i eit felt). */
+const UPD={base:null,ready:false};
+function updHash(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+t.length}
+async function checkUpdate(){if(!/^https?:/.test(location.protocol)||UPD.ready||!navigator.onLine)return;
+  try{const r=await fetch(location.pathname+'?upd='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();
+    if(t.length<1000||!t.includes('</html>'))return;const h=updHash(t);
+    if(UPD.base==null)UPD.base=h;else if(h!==UPD.base)UPD.ready=true}catch(e){}}
+function maybeReload(){if(!UPD.ready)return;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+  if(typing)return;if(restOn||document.hidden||Date.now()-lastAct>3*60e3){UPD.ready=false;location.reload()}}
+checkUpdate();setInterval(checkUpdate,10*60e3);setInterval(maybeReload,15e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 setInterval(()=>{if(HIST.length>1&&!document.hidden){histI++;renderHist()}},20000);
 renderJoke(true);loadJokes();
 if(Sync.base())Sync.pull();
